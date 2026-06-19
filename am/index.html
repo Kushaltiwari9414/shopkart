@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopKart — Everything you need, delivered fast</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ========== TOP STRIP ========== -->
+<div class="top-strip">
+  Free delivery on orders over ₹499 &nbsp;•&nbsp; New here? <a href="#">Create an account</a>
+</div>
+
+<!-- ========== HEADER ========== -->
+<header class="main-header">
+  <div class="header-row">
+
+    <!-- Logo -->
+    <a href="#" class="logo">
+      <span class="logo-mark">Shop<span class="logo-accent">Kart</span></span>
+    </a>
+
+    <!-- Deliver to -->
+    <div class="deliver-to">
+      <span class="pin-icon">📍</span>
+      <div class="deliver-text">
+        <small>Deliver to</small>
+        <strong>Jaipur 302001</strong>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <form class="search-bar" id="searchForm">
+      <select class="search-category" id="categorySelect" aria-label="Search category">
+        <option value="all">All</option>
+        <option value="electronics">Electronics</option>
+        <option value="fashion">Fashion</option>
+        <option value="home">Home &amp; Kitchen</option>
+        <option value="books">Books</option>
+        <option value="beauty">Beauty</option>
+      </select>
+      <input type="text" id="searchInput" placeholder="Search ShopKart..." aria-label="Search products">
+      <button type="submit" class="search-btn" aria-label="Search">🔍</button>
+    </form>
+
+    <!-- Right icons -->
+    <div class="header-icons">
+      <button class="icon-btn" id="accountBtn">
+        <small>Hello, sign in</small>
+        <strong>Account &amp; Lists ▾</strong>
+      </button>
+      <button class="icon-btn" id="ordersBtn">
+        <small>Returns</small>
+        <strong>&amp; Orders</strong>
+      </button>
+      <button class="icon-btn cart-btn" id="cartBtn">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-count" id="cartCount">0</span>
+        <strong>Cart</strong>
+      </button>
+    </div>
+  </div>
+
+  <!-- Sub nav -->
+  <nav class="sub-nav">
+    <button class="all-menu-btn" id="allMenuBtn">☰ All</button>
+    <a href="#deals">Today's Deals</a>
+    <a href="#categories">Categories</a>
+    <a href="#electronics">Electronics</a>
+    <a href="#fashion">Fashion</a>
+    <a href="#home-kitchen">Home &amp; Kitchen</a>
+    <a href="#new">New Arrivals</a>
+    <a href="#" class="prime-link">Prime ✓</a>
+  </nav>
+</header>
+
+<!-- Slide-out menu -->
+<div class="side-menu" id="sideMenu">
+  <div class="side-menu-header">
+    <span>👤 Hello, sign in</span>
+    <button id="closeSideMenu">✕</button>
+  </div>
+  <div class="side-menu-section">
+    <h4>Shop by Category</h4>
+    <a href="#electronics">Electronics</a>
+    <a href="#fashion">Fashion</a>
+    <a href="#home-kitchen">Home &amp; Kitchen</a>
+    <a href="#books">Books</a>
+    <a href="#beauty">Beauty &amp; Personal Care</a>
+    <a href="#sports">Sports &amp; Outdoors</a>
+  </div>
+  <div class="side-menu-section">
+    <h4>Help &amp; Settings</h4>
+    <a href="#">Your Account</a>
+    <a href="#">Customer Service</a>
+    <a href="#">Sign In</a>
+  </div>
+</div>
+<div class="overlay" id="overlay"></div>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="hero-slider" id="heroSlider">
+    <div class="hero-slide active" style="background:linear-gradient(120deg,#232f3e,#37475a);">
+      <div class="hero-content">
+        <span class="hero-eyebrow">Big Summer Sale</span>
+        <h1>Up to 60% off Electronics</h1>
+        <p>Headphones, laptops, smart watches &amp; more</p>
+        <a href="#electronics" class="hero-cta">Shop now</a>
+      </div>
+    </div>
+    <div class="hero-slide" style="background:linear-gradient(120deg,#7a4a2b,#c9802f);">
+      <div class="hero-content">
+        <span class="hero-eyebrow">New Season</span>
+        <h1>Fashion that fits your vibe</h1>
+        <p>Trending styles for men &amp; women</p>
+        <a href="#fashion" class="hero-cta">Explore fashion</a>
+      </div>
+    </div>
+    <div class="hero-slide" style="background:linear-gradient(120deg,#1f4d3d,#2e8b6f);">
+      <div class="hero-content">
+        <span class="hero-eyebrow">Home Refresh</span>
+        <h1>Upgrade your space</h1>
+        <p>Kitchen, decor &amp; furniture essentials</p>
+        <a href="#home-kitchen" class="hero-cta">Shop home</a>
+      </div>
+    </div>
+  </div>
+  <button class="hero-arrow left" id="prevSlide">‹</button>
+  <button class="hero-arrow right" id="nextSlide">›</button>
+  <div class="hero-dots" id="heroDots"></div>
+</section>
+
+<!-- ========== QUICK CATEGORY CARDS ========== -->
+<section class="quick-cats" id="categories">
+  <div class="quick-cat-card">
+    <h3>Electronics essentials</h3>
+    <div class="quick-cat-grid" id="qcElectronics"></div>
+    <a href="#electronics">See more</a>
+  </div>
+  <div class="quick-cat-card">
+    <h3>Refresh your space</h3>
+    <div class="quick-cat-grid" id="qcHome"></div>
+    <a href="#home-kitchen">See more</a>
+  </div>
+  <div class="quick-cat-card">
+    <h3>Fashion picks</h3>
+    <div class="quick-cat-grid" id="qcFashion"></div>
+    <a href="#fashion">See more</a>
+  </div>
+  <div class="quick-cat-card deal-card">
+    <h3>Deal of the Day</h3>
+    <div class="deal-of-day" id="dealOfDay"></div>
+    <a href="#deals">See all deals</a>
+  </div>
+</section>
+
+<!-- ========== TODAY'S DEALS ========== -->
+<section class="deals-section" id="deals">
+  <div class="section-heading">
+    <h2>Today's Deals</h2>
+    <a href="#" class="see-all">See all deals ›</a>
+  </div>
+  <div class="deals-row" id="dealsRow"></div>
+</section>
+
+<!-- ========== ELECTRONICS ========== -->
+<section class="product-section" id="electronics">
+  <div class="section-heading">
+    <h2>Electronics</h2>
+    <a href="#" class="see-all">See all ›</a>
+  </div>
+  <div class="product-grid" id="electronicsGrid"></div>
+</section>
+
+<!-- ========== FASHION ========== -->
+<section class="product-section" id="fashion">
+  <div class="section-heading">
+    <h2>Fashion</h2>
+    <a href="#" class="see-all">See all ›</a>
+  </div>
+  <div class="product-grid" id="fashionGrid"></div>
+</section>
+
+<!-- ========== HOME & KITCHEN ========== -->
+<section class="product-section" id="home-kitchen">
+  <div class="section-heading">
+    <h2>Home &amp; Kitchen</h2>
+    <a href="#" class="see-all">See all ›</a>
+  </div>
+  <div class="product-grid" id="homeGrid"></div>
+</section>
+
+<!-- ========== NEWSLETTER / BACK TO TOP ========== -->
+<button class="back-to-top" id="backToTop">Back to top</button>
+
+<!-- ========== FOOTER ========== -->
+<footer class="main-footer">
+  <div class="footer-columns">
+    <div class="footer-col">
+      <h4>Get to Know Us</h4>
+      <a href="#">About ShopKart</a>
+      <a href="#">Careers</a>
+      <a href="#">Press Releases</a>
+      <a href="#">ShopKart Cares</a>
+    </div>
+    <div class="footer-col">
+      <h4>Connect with Us</h4>
+      <a href="#">Facebook</a>
+      <a href="#">Twitter</a>
+      <a href="#">Instagram</a>
+    </div>
+    <div class="footer-col">
+      <h4>Make Money with Us</h4>
+      <a href="#">Sell on ShopKart</a>
+      <a href="#">Become an Affiliate</a>
+      <a href="#">Advertise Your Products</a>
+      <a href="#">Self-Publish</a>
+    </div>
+    <div class="footer-col">
+      <h4>Let Us Help You</h4>
+      <a href="#">Your Account</a>
+      <a href="#">Returns Centre</a>
+      <a href="#">100% Purchase Protection</a>
+      <a href="#">Help</a>
+    </div>
+  </div>
+  <div class="footer-logo">Shop<span class="logo-accent">Kart</span></div>
+  <div class="footer-bottom">
+    <span>Conditions of Use</span>
+    <span>Privacy Notice</span>
+    <span>Interest-Based Ads</span>
+  </div>
+  <div class="footer-copy">© 2026 ShopKart Demo Storefront — Built for educational/portfolio purposes. Not a real store.</div>
+</footer>
+
+<!-- ========== CART DRAWER ========== -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-drawer-header">
+    <h3>Your Cart</h3>
+    <button id="closeCart">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <p class="empty-cart-msg" id="emptyCartMsg">Your cart is empty.</p>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-subtotal">Subtotal: <strong id="cartSubtotal">₹0</strong></div>
+    <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+  </div>
+</div>
+<div class="overlay" id="cartOverlay"></div>
+
+<!-- Toast notification -->
+<div class="toast" id="toast"></div>
+
+<script src="js/products.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
